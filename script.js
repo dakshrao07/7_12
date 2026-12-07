@@ -28,7 +28,7 @@ go.addEventListener("click", async () => {
 
   clearInterval(dust);
   guy.className = "arrived";
-  say("*huff... huff*", "I ran all the way.");
+  say("*Pro cringy runner is here*", "I ran all the way.");
   await wait(900);
   guy.classList.add("winking");   // specs glint
   await wait(900);
