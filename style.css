@@ -1,0 +1,63 @@
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Quicksand,system-ui,sans-serif;color:#6a3d4c;overflow:hidden}
+#scene{position:relative;height:100vh;height:100dvh;overflow:hidden;background:linear-gradient(#bfe3f7,#ffe6d8 55%,#ffd9c4)}
+header{position:absolute;top:6%;width:100%;text-align:center;padding:0 20px;z-index:5}
+h1{font-size:clamp(1.7rem,7.5vw,2.6rem)}
+#sub{margin-top:8px;font-size:1.15rem}
+.sun{position:absolute;width:130px;height:130px;border-radius:50%;background:#ffd36b;left:50%;margin-left:-65px;top:36%;box-shadow:0 0 70px 30px rgba(255,211,107,.55);animation:rise 3s ease-out both}
+.cloud{position:absolute;width:90px;height:28px;border-radius:30px;background:#fff;opacity:.85;animation:drift 9s ease-in-out infinite alternate}
+.cloud::before{content:"";position:absolute;width:44px;height:44px;border-radius:50%;background:#fff;left:20px;top:-18px}
+.c1{left:8%;top:26%}.c2{right:10%;top:33%;animation-delay:-4s;scale:.7}
+.hill{position:absolute;width:140%;height:50%;border-radius:50%;bottom:-8%}
+.h1{left:-70%;background:#b9dba0}.h2{right:-70%;background:#a9d193}
+.path{position:absolute;bottom:0;left:0;width:100%;height:42%;background:#f6e3bd;clip-path:polygon(47% 0,53% 0,92% 100%,8% 100%)}
+#guy{position:absolute;left:50%;bottom:10%;width:min(300px,80vw,38vh);translate:-50% 0;transform-origin:50% 100%;visibility:hidden;z-index:3}
+#guy svg{display:block;width:100%;overflow:visible}
+.shadow{position:absolute;bottom:3%;left:22%;width:56%;height:7%;border-radius:50%;background:rgba(80,60,40,.2)}
+.skin{fill:#f2c29b}.shoe{fill:#fff;stroke:#555;stroke-width:3}
+.pant{stroke:#3d4663;stroke-width:28;stroke-linecap:round;fill:none}
+.sleeve{stroke:#5f83ba;stroke-width:22;stroke-linecap:round;fill:none}
+.eyes{fill:#222;transform-origin:120px 91px;animation:blink 3.5s infinite}
+.leg,.arm,.body{transform-box:view-box}
+.leg.left{transform-origin:102px 236px}.leg.right{transform-origin:138px 236px}
+.arm.free{transform-origin:84px 160px}.arm.hold{transform-origin:156px 160px}
+.run .leg.left{animation:step .36s ease-in-out infinite}
+.run .leg.right{animation:step .36s ease-in-out -.18s infinite}
+.run .body{animation:bob .18s ease-in-out infinite alternate}
+.run .arm.free{animation:swing .36s ease-in-out infinite alternate}
+.run .arm.hold{animation:swing .36s ease-in-out -.36s infinite alternate}
+.arrived .body{animation:breathe 2s ease-in-out infinite alternate}
+.given .arm.hold{opacity:0;transition:opacity .2s}
+#rose{position:absolute;left:50%;top:72%;width:min(200px,50vw,25vh);translate:-50% -50%;overflow:visible;z-index:4;visibility:hidden;filter:drop-shadow(0 18px 18px rgba(90,30,50,.3))}
+#rose.show{visibility:visible;animation:give 1.3s cubic-bezier(.2,.8,.3,1.15) both,float 2.4s 1.3s ease-in-out infinite alternate}
+#go{position:absolute;left:50%;bottom:6%;translate:-50% 0;z-index:6;font:700 1.2rem Quicksand,system-ui,sans-serif;color:#fff;background:#ee739c;border:0;border-radius:99px;padding:14px 40px;box-shadow:0 8px 20px rgba(201,72,115,.35);cursor:pointer;white-space:nowrap}
+#go:disabled{display:none}
+.petal{position:absolute;top:-20px;width:14px;height:18px;background:#f7a8c1;border-radius:80% 0 80% 0;z-index:2;animation:fall linear forwards}
+@keyframes rise{from{transform:translateY(120px);opacity:.3}}
+@keyframes drift{to{transform:translateX(35px)}}
+@keyframes step{0%,100%{transform:none}50%{transform:translateY(-16px) scaleY(.78)}}
+@keyframes bob{to{transform:translateY(-10px)}}
+@keyframes swing{from{transform:rotate(22deg)}to{transform:rotate(-22deg)}}
+@keyframes breathe{to{transform:translateY(-4px)}}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes give{from{transform:translate(28%,40%) scale(.3) rotate(15deg)}to{transform:scale(1.15) rotate(-8deg)}}
+@keyframes float{from{transform:scale(1.15) rotate(-8deg)}to{transform:scale(1.2) rotate(-3deg)}}
+@keyframes fall{to{transform:translate(40px,105vh) rotate(420deg)}}
+.night{position:absolute;inset:0;background:linear-gradient(#171a3d,#4b3566 60%,#a9627a);transition:opacity 3.2s ease-in}
+.sun{animation:none;transform:translateY(32vh);transition:transform 3.2s ease-out}
+.day .night{opacity:0}
+.day .sun{transform:none}
+header{color:#fff;text-shadow:0 2px 10px rgba(40,20,60,.4);transition:color 3s,text-shadow 3s}
+.day header{color:#6a3d4c;text-shadow:0 1px 8px #fff}
+.glint{opacity:0}
+.glint{transform-origin:150px 82px}
+.winking .glint{animation:glint .9s ease-out}
+.dust{position:absolute;width:16px;height:16px;border-radius:50%;background:#e3c99a;z-index:2;animation:puff .7s ease-out forwards}
+.ripple{position:absolute;left:50%;top:70%;width:80px;height:80px;margin:-40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 20px #fff,inset 0 0 20px #fff;z-index:5;pointer-events:none;opacity:0;animation:ripple 1.2s ease-out forwards}
+.shake{animation:shake .45s}
+.spark{position:absolute;z-index:5;color:#fff;font-size:22px;pointer-events:none;text-shadow:0 0 10px #f58db0;animation:spark 1.4s ease-out forwards}
+@keyframes glint{0%{transform:scale(0)}50%{opacity:1;transform:scale(1.5) rotate(45deg)}100%{transform:scale(0) rotate(90deg)}}
+@keyframes puff{from{opacity:.8}to{opacity:0;transform:translateY(-18px) scale(2.4)}}
+@keyframes ripple{0%{opacity:1;transform:scale(.3)}100%{opacity:0;transform:scale(9)}}
+@keyframes shake{20%{translate:-8px 4px}40%{translate:7px -4px}60%{translate:-5px 2px}80%{translate:3px 0}}
+@keyframes spark{40%{opacity:1}to{opacity:0;transform:translateY(-50px) rotate(90deg)}}
